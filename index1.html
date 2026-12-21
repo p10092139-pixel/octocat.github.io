@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>РўРІРѕР№ РїРѕРґР°СЂРѕРє РІ Telegram</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;color:white;background:radial-gradient(circle at 20% 15%,#334b86,#17254d 45%,#090f24)}
+.card{width:min(440px,100%);padding:32px 24px;text-align:center;border:1px solid #ffffff26;border-radius:28px;background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 24px 70px #0006}
+.ring{font-size:82px}h1{font-size:27px;margin:12px 0 8px}p{color:#d9e2ff;line-height:1.55}
+button{border:0;border-radius:999px;padding:16px 24px;margin-top:12px;width:100%;font-size:17px;font-weight:700;color:#1b2140;background:linear-gradient(135deg,#ffe9a8,#e8b94f);cursor:pointer}
+#result{margin-top:20px;overflow-wrap:anywhere}a{color:#ffe49a}.small{font-size:12px;color:#b9c6e8;margin-top:18px}
+</style></head><body><main class="card">
+<div class="ring">рџ’Ќ</div><h1>РўРІРѕР№ РїРѕРґР°СЂРѕРє вЂ” РєРѕР»СЊС†Рѕ!</h1>
+<p>РќР°Р¶РјРё РєРЅРѕРїРєСѓ, С‡С‚РѕР±С‹ РѕС‚РєСЂС‹С‚СЊ РїРѕРґР°СЂРѕРє. Р•СЃР»Рё Р·Р°С…РѕС‡РµС€СЊ РїРѕРєР°Р·Р°С‚СЊ СЃРІРѕС‘ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ РЅР° РєР°СЂС‚Рµ, Р±СЂР°СѓР·РµСЂ РѕС‚РґРµР»СЊРЅРѕ РїРѕРїСЂРѕСЃРёС‚ СЂР°Р·СЂРµС€РµРЅРёРµ.</p>
+<button id="claim">Р—Р°Р±СЂР°С‚СЊ РїРѕРґР°СЂРѕРє</button><section id="result" aria-live="polite"></section>
+<p class="small">Р“РµРѕР»РѕРєР°С†РёСЏ РЅРµ РІРєР»СЋС‡Р°РµС‚СЃСЏ СЃРєСЂС‹С‚РЅРѕ. Р‘РµР· С‚РІРѕРµРіРѕ СЂР°Р·СЂРµС€РµРЅРёСЏ РєРѕРѕСЂРґРёРЅР°С‚С‹ РЅРµ Р±СѓРґСѓС‚ РїРѕР»СѓС‡РµРЅС‹ Рё РЅРёРєСѓРґР° РЅРµ РѕС‚РїСЂР°РІР»СЏСЋС‚СЃСЏ.</p>
+</main><script>
+const button=document.getElementById('claim'),result=document.getElementById('result');
+button.addEventListener('click',()=>{
+ result.innerHTML='<p>рџЋЃ РџРѕРґР°СЂРѕРє РѕС‚РєСЂС‹С‚! рџ’Ќ</p>';
+ if(!navigator.geolocation){result.innerHTML+='<p>Р‘СЂР°СѓР·РµСЂ РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚ РіРµРѕР»РѕРєР°С†РёСЋ.</p>';return;}
+ result.innerHTML+='<p>Р§С‚РѕР±С‹ РїРѕРєР°Р·Р°С‚СЊ С‚РІРѕС‘ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ, СЂР°Р·СЂРµС€Рё РґРѕСЃС‚СѓРї РІ Р·Р°РїСЂРѕСЃРµ Р±СЂР°СѓР·РµСЂР°.</p>';
+ button.disabled=true;
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude,lon=pos.coords.longitude;
+  const map=`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
+  result.innerHTML=`<p><strong>РўРІРѕС‘ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ:</strong><br>${lat.toFixed(5)}, ${lon.toFixed(5)}</p><p><a href="${map}" target="_blank" rel="noopener">РћС‚РєСЂС‹С‚СЊ С‚РѕС‡РєСѓ РЅР° РєР°СЂС‚Рµ</a></p><button id="share" type="button">РџРѕРґРµР»РёС‚СЊСЃСЏ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµРј</button>`;
+  document.getElementById('share').addEventListener('click',async()=>{
+   const text=`РњРѕС‘ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ: ${map}`;
+   if(navigator.share){try{await navigator.share({title:'РњРѕС‘ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ',text,url:map});}catch(e){}}
+   else if(navigator.clipboard){try{await navigator.clipboard.writeText(text);alert('РЎСЃС‹Р»РєР° СЃРєРѕРїРёСЂРѕРІР°РЅР°. РћС‚РїСЂР°РІСЊ РµС‘ С‚РѕРјСѓ, РєРѕРјСѓ РґРѕРІРµСЂСЏРµС€СЊ.');}catch(e){alert(text);}}
+   else alert(text);
+  });button.disabled=false;
+ },err=>{
+  const m={1:'Р”РѕСЃС‚СѓРї РѕС‚РєР»РѕРЅС‘РЅ. РњРѕР¶РЅРѕ РїСЂРѕРґРѕР»Р¶РёС‚СЊ Р±РµР· РіРµРѕР»РѕРєР°С†РёРё.',2:'РќРµ СѓРґР°Р»РѕСЃСЊ РѕРїСЂРµРґРµР»РёС‚СЊ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ. РџРѕРїСЂРѕР±СѓР№ РµС‰С‘ СЂР°Р·.',3:'РСЃС‚РµРєР»Рѕ РІСЂРµРјСЏ РѕР¶РёРґР°РЅРёСЏ.'};
+  result.innerHTML+=`<p>${m[err.code]||'РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕР»СѓС‡РёС‚СЊ РјРµСЃС‚РѕРїРѕР»РѕР¶РµРЅРёРµ.'}</p>`;button.disabled=false;
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+});
+</script></body></html>
